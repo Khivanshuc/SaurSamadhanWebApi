@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BSPL.Core.DB\BSPL.Core.DB.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BSPL.Core">
+      <HintPath>..\Lib\BSPL.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
