@@ -795,7 +795,7 @@ namespace CredaDataApi
 
                 return grievance;
             });
-            GrievanceMap.MapPatch("/", (IRepository<TblGrievance> repository, TblGrievance grievance,MtalkzSmsService smsService, IRepository<TblSite> site, IRepository<TblDistrict> district, IRepository<TblProject> project) =>
+            GrievanceMap.MapPatch("/", (IRepository<TblGrievance> repository, IRepository<TblGrievanceForwarding> fgRepository, TblGrievance grievance,MtalkzSmsService smsService, IRepository<TblSite> site, IRepository<TblDistrict> district, IRepository<TblProject> project) =>
             {
                 var res = repository.Get(grievance.Id);
                 var siteName = "";
@@ -822,6 +822,15 @@ namespace CredaDataApi
                 GrievanceFacade.ClearByteProperties(grievance);
                 // Update the grievance record in the database
                 TblGrievance response = repository.Update(grievance);
+
+                if (response.IsForwardedToZO == true && response.IsClosedByDO == true)
+                {
+                    var forwardGrievance = fgRepository.Get( g => g.GrievanceId == grievance.Id);
+                    forwardGrievance.ForwardedGrievanceStatus = "10";
+                    fgRepository.Update(forwardGrievance);
+                }
+
+
                 // Define the base directory
                 string baseDirectory = Path.Combine("ImageFolder", "GrievanceImages");
                 GrievanceFacade.SaveByteColumnsToSubfolders(byteData, baseDirectory, response.Id);
